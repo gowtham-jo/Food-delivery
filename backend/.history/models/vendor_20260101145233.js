@@ -1,0 +1,10 @@
+const mongoose=require('mongoose')
+const vendorSchema=new mongoose.Schema({
+    username:{
+        type:String,
+        required:true
+    },
+    email:{
+        type:String,require:
+    }
+})

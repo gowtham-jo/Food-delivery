@@ -1,0 +1,27 @@
+const  mongoose=require('mongoose')
+const firmSchema=new mongooseSchema({
+    firmName:{
+        type:String,
+        required:true,
+        unique:true
+    },
+    area:{
+        type:String,
+        required:true,
+    },
+    category:{
+        type:[
+            {
+                type:String,
+                enum:['veg','non-veg']
+            }
+        ]
+    },
+    region:{
+        type:[
+            {
+                type:St
+            }
+        ]
+    }
+})

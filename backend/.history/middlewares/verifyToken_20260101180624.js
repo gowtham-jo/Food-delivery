@@ -1,0 +1,17 @@
+const Vendor=require('../models/vendor')
+const jwt=require('jsonwebtoken')
+const dotEnv=require('dotenv')
+dotEnv.config()
+const secretKey=process.env.WhatisYourName
+const verifyToken=async(req,res,next){
+        const token=req.headers.token;
+        if(!token){
+            res.status(401).json({error:"token is required"})
+        }
+        try {
+            const decoded=jwt.verify(token,secretkey)
+            
+        } catch (error) {
+            
+        }
+}

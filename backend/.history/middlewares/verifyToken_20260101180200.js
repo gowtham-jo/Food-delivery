@@ -1,0 +1,8 @@
+const Vendor=require('../models/vendor')
+const jwt=require('jsonwebtoken')
+const verifyToken=async(req,res,next){
+        const token=req.headers.token;
+        if(!toekn){
+            res.status(401).json
+        }
+}

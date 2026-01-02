@@ -1,0 +1,9 @@
+const  mongoose=require('mongoose')
+const firmSchema=new mongooseSchema({
+    firmName:{
+        type:String,
+        required:true,
+        unique:true
+    },
+    
+})

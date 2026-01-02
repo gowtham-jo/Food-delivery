@@ -1,0 +1,26 @@
+const Firm=require('../models/Firm')
+const Vendor=require('../models/vendor')
+const multer=require('multer')
+const storage=multer.diskStorage({
+        destination:function(req,file,cb){
+            cb(null,'uploads/');
+        },
+        filename:function(req,file,cb){
+            cb(null,Date.now()+'-'+file.originalname);
+        }
+    });
+    const upload=multer({storage:storage})
+const addFirm=async(req,res)=>{
+  try {
+      const{firmName,area,category,region,offer}=req.body
+    const image=req.file?req.file.filename:undefined;
+    
+    const vendor=await vendor.findById(req.vendorId)
+    const firm=new Firm({
+        firmName,area,category,region,offer,image,vendor:vendor._id
+    })
+    await firm.save()
+  } catch (error) {
+    res.stat
+  }
+}

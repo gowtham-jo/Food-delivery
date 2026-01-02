@@ -1,0 +1,20 @@
+const vendor=require('../models/vendor')
+const jwt=require('jsonwebtoken')
+const bcrypt=require('bcryptjs')
+const vendorRegister=async(req,res)=>{
+    const {username,email,password}=req.body
+    try{
+        const vendorEmail=await vendor.findOne({email})
+        if(vendorEmail){
+            return res.status(400).json("Email already token")
+        }
+        const hashedPassword=await bcrypt.hash{password,10}
+        const newVendor=new Vendor({
+            username,
+            email,
+            password:hashedPassword
+        })
+        await newVendor.save();
+        res.status(201).json('new ')
+    }catch(error)
+}
